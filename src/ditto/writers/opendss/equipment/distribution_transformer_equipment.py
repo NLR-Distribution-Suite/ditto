@@ -101,7 +101,7 @@ class DistributionTransformerEquipmentMapper(OpenDSSMapper):
         for i in range(len(self.model.coupling_sequences)):
             coupling_sequence = self.model.coupling_sequences[i]
             reactance = self.model.winding_reactances[i]
-            first, second = sorted(index + 1 for index in coupling_sequence)
+            first, second = sorted(index for index in coupling_sequence)
             if not 1 <= first < second <= len(self.model.windings):
                 raise ValueError(f"Invalid zero-based winding coupling: {coupling_sequence}")
             reactance_name = "X" + str(first) + str(second)
